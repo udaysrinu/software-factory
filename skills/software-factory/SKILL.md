@@ -74,7 +74,7 @@ For a bug, red means reproducing it. If you can't make it fail, you haven't unde
 2. Start from a clean branch. Nobody else edits it, or switches branch in that folder, while the loop runs.
 3. Tell the owner the cost first: about 7 agents a round, two rounds by default, then one repair pass if the last fixes caused problems. Starting this skill to run the loop counts as the owner's yes to a workflow; a passing mention does not.
 4. Run the Workflow tool with `scriptPath` set to `edge-case-loop.js` in this folder, and `args` set to the contents of `.claude/factory.json` (an object, not text).
-   To watch it, run `node <this folder>/board.mjs` and open the address it prints: each station, what every agent is doing now, and where each bug is. It only reads, and only this computer can open it.
+   To watch it, use `/workflows`.
 5. When it ends, commit to the branch and run the undo check:
    `node <this folder>/undo-check.mjs --base origin/main --test "<fast test command>" --jobs 4`
    For each change nobody noticed: write the missing test, delete the change if it does nothing, or say why it needs no test.

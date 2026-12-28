@@ -35,19 +35,8 @@ The agent loop uses Claude Code's Workflow tool. It starts about 7 agents a roun
 | [`SKILL.md`](skills/software-factory/SKILL.md) | The stations, the rules, and what counts as proof |
 | [`references/test-first.md`](skills/software-factory/references/test-first.md) | How to write tests that catch something |
 | [`edge-case-loop.js`](skills/software-factory/edge-case-loop.js) | The loop: find, queue, fix, check, repeat, repair |
-| [`board.mjs`](skills/software-factory/board.mjs) | A page that shows the loop at work |
 | [`undo-check.mjs`](skills/software-factory/undo-check.mjs) | Finds changes that no test would miss |
 | [`factory.example.json`](skills/software-factory/factory.example.json) | Settings to copy for your project |
-
-## Watch it work
-
-```bash
-node board.mjs
-```
-
-![The board during a made-up run on a web shop](docs/board.png)
-
-It follows the newest run on your computer: each station, what every agent is doing now, and where each bug is. It only reads, and only your computer can open it. It relies on the notes Claude Code keeps about workflows, which are not documented, so an update may break it.
 
 ## The undo check works on its own
 
