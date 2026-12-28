@@ -35,8 +35,19 @@ The agent loop uses Claude Code's Workflow tool. It starts about 7 agents a roun
 | [`SKILL.md`](skills/software-factory/SKILL.md) | The stations, the rules, and what counts as proof |
 | [`references/test-first.md`](skills/software-factory/references/test-first.md) | How to write tests that catch something |
 | [`edge-case-loop.js`](skills/software-factory/edge-case-loop.js) | The loop: find, queue, fix, check, repeat, repair |
+| [`board.mjs`](skills/software-factory/board.mjs) | A page that shows the loop at work |
 | [`undo-check.mjs`](skills/software-factory/undo-check.mjs) | Finds changes that no test would miss |
 | [`factory.example.json`](skills/software-factory/factory.example.json) | Settings to copy for your project |
+
+## Watch it work
+
+```bash
+node board.mjs
+```
+
+![The board during a made-up run on a web shop](docs/board.png)
+
+It follows the newest run on your computer: each station, what every agent is doing now, and where each bug is. It only reads, and only your computer can open it. It relies on the notes Claude Code keeps about workflows, which are not documented, so an update may break it.
 
 ## The undo check works on its own
 
@@ -58,11 +69,13 @@ It takes back each change since `--base`, one at a time, in a scratch copy, and 
 
 ## Before you install any skill
 
-A skill runs with your agent's permissions. Read `SKILL.md` and both scripts first; they are short. The loop tells agents not to commit, push, install, or contact production, but only your own `rules` and permissions can enforce that.
+A skill runs with your agent's permissions. Read `SKILL.md` and the scripts first; they are short. The loop tells agents not to commit, push, install, or contact production, but only your own `rules` and permissions can enforce that.
 
 ## Thanks
 
 Ideas we learned from, written here in our own words: [superpowers](https://github.com/obra/superpowers) and [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills) on test-first work and evidence, [Matt Pocock's skills](https://github.com/mattpocock/skills) on what feeds a factory, [old-coder](https://github.com/AmazingAng/old-coder) on matching effort to risk, [Trail of Bits' skills](https://github.com/trailofbits/skills) on properties and mutation testing, [pstack](https://github.com/backnotprop/pstack) on when not to force a test, [HumanLayer's skills](https://github.com/humanlayer/skills) on limiting open work, and [gstack](https://github.com/garrytan/gstack) on working in stations.
+
+From people who ran one: [the factory Maxime Sahroui shut down](https://dev.to/maximeshr/two-weeks-391-pull-requests-and-the-bot-factory-i-shut-down-3fg) (rules need mechanisms, watch the bill), [StrongDM](https://factory.strongdm.ai/) (keep some checks away from the coder), [Saywerk](https://saywerk.io/blog/quality-with-coding-agents/) (let a fresh agent use the product), [LaunchDarkly](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/) (people steer), [Cloudflare](https://blog.cloudflare.com/astro-issue-triage/) (it may not be a bug), and [Flavio Copes](https://flaviocopes.com/software-factory-trap/) (don't build the factory instead of the product). More in [awesome-software-factories](https://github.com/varun1505/awesome-software-factories).
 
 ## Licence
 

@@ -10,15 +10,17 @@ compatibility: Needs git and Node 20 or newer. The agent loop needs Claude Code'
 Work moves through stations. Each one hands the next something that can be checked. A small change passes through quickly, but it still passes through.
 
 ```
-think → plan → build → [ break → queue → fix → check ] → prove → ship → watch → learn
-                          └──────── repeat ───────┘                               │
-                 ▲                                                                │
-                 └──────────────────────── lessons ───────────────────────────────┘
+think → plan → build → [ break → queue → fix → check ] → use → prove → ship → watch → learn
+                          └──────── repeat ───────┘                                     │
+                 ▲                                                                      │
+                 └──────────────────────── lessons ─────────────────────────────────────┘
 ```
 
 **Two ideas hold it together.** A bug is not real until a test fails because of it. A fix is not done until a test would notice it being undone.
 
 This skill covers how work moves, not what to build.
+
+**When not to use it:** before you know anyone wants the product, or for an afternoon's experiment. Improving the factory feels like progress and has no users. Start with the smallest part that fixes a problem you had twice, and add the next part when something hurts.
 
 ## Stations
 
@@ -31,6 +33,7 @@ This skill covers how work moves, not what to build.
 | Queue | Real bugs only, no duplicates, worst first | One judge |
 | Fix | Red, then green, with the smallest fix at the cause | One fixer |
 | Check | Every test run, and problems with the fixes | A reviewer who hasn't seen the fixer's reasoning |
+| Use | What a newcomer trips over | A fresh agent with only a goal and the running product, told nothing about how it was built |
 | Prove | A list of changes no test would miss | `undo-check.mjs`, then the lead |
 | Ship | The change, seen working from outside | The project's ship script |
 | Watch | Errors, uptime, business numbers | Alerts and the owner |
@@ -59,6 +62,8 @@ Every behaviour change goes red, green, tidy. Read [references/test-first.md](re
 2. **Green.** Write the least code that passes. Then run the full check, not only your test.
 3. **Tidy.** Improve the code while everything stays green. Don't touch the tests in this step.
 
+**Work in thin slices:** one test, one change, repeat. Writing all the tests first means guessing at things the first change would have taught you.
+
 For a bug, red means reproducing it. If you can't make it fail, you haven't understood it yet.
 
 **When a failing test isn't practical** (looks, wording, a one-line setting, hardware), say so and name what you did instead: a script, a screenshot, a real run. Never write a test that only checks a stand-in.
@@ -69,12 +74,14 @@ For a bug, red means reproducing it. If you can't make it fail, you haven't unde
 2. Start from a clean branch. Nobody else edits it, or switches branch in that folder, while the loop runs.
 3. Tell the owner the cost first: about 7 agents a round, two rounds by default, then one repair pass if the last fixes caused problems. Starting this skill to run the loop counts as the owner's yes to a workflow; a passing mention does not.
 4. Run the Workflow tool with `scriptPath` set to `edge-case-loop.js` in this folder, and `args` set to the contents of `.claude/factory.json` (an object, not text).
+   To watch it, run `node <this folder>/board.mjs` and open the address it prints: each station, what every agent is doing now, and where each bug is. It only reads, and only this computer can open it.
 5. When it ends, commit to the branch and run the undo check:
    `node <this folder>/undo-check.mjs --base origin/main --test "<fast test command>" --jobs 4`
    For each change nobody noticed: write the missing test, delete the change if it does nothing, or say why it needs no test.
-6. The lead reads the whole diff, line by line for money, sign-in, data and permissions. Then runs `check` again. Agents saying "done" is not proof.
-7. Give the owner the items marked `NEEDS OWNER`.
-8. Ship. Look at the result from outside. Write the lessons.
+6. **Use it.** Give a fresh agent the running product and a goal ("sign up, add two things, find them again tomorrow"), nothing else. Go all the way to the end: many bugs only show in the last screen. Keep these goals away from the agents that write the code, so nobody builds to pass them.
+7. The lead reads the whole diff, line by line for money, sign-in, data and permissions. Then runs `check` again. Agents saying "done" is not proof.
+8. Give the owner the items marked `NEEDS OWNER`.
+9. Ship. Look at the result from outside. Write the lessons.
 
 **Another round?** Yes, when the last one still found serious bugs. Stop when it finds only small ones, not when it finds none: agents asked for bugs always report something.
 
@@ -99,6 +106,9 @@ For a bug, red means reproducing it. If you can't make it fail, you haven't unde
 ## Rules
 
 - **The owner decides, agents recommend.** Each of these needs its own yes: spending money, deleting data, changing the production database, making something public, changing how the product looks, and sending anything in the owner's name.
+- **A rule in a document is not a mechanism.** If something must always happen, make a script or a git hook refuse the alternative. Agents forget files; they can't get past a hook.
+- **Brakes before speed.** Add a check or a reviewer before you add another agent or an automatic start.
+- **"Nothing to do" is a good result.** So is "this isn't a bug". An agent that must produce something will invent it.
 - **Many finders, one fixer.** Then fixes can't undo each other.
 - **The one who writes the fix doesn't write the verdict.** The checker gets the change, not the explanation.
 - **Never weaken, skip or delete a test to make it pass.** But suspect the test too: it can protect the bug. If it is wrong, say why and let someone else agree.
@@ -106,6 +116,9 @@ For a bug, red means reproducing it. If you can't make it fail, you haven't unde
 - **Fix the cause, in the place every caller passes through.** No new layers or packages.
 - **An intermittent failure is a bug.** Never re-run until green. Record who changed the shared state, then explain it, then fix it.
 - **Limits go in every agent's brief:** which files, what not to touch, when to stop.
+- **"Later" goes on the list, or it is lost.** Every follow-up becomes a written item with an owner.
+- **Watch the bill.** Agree a limit first. Long conversations cost the most, because everything is read again at each step: give each job a fresh agent and a short brief.
+- **A busy computer fails good tests.** Fewer agents at once, or fewer tests at once, before you blame the code.
 - **Limit retries.** After three failed attempts at the same thing, stop and hand it to a person with what was learned. A failed repair never starts another repair.
 - **Don't build faster than someone can review.** One open batch at a time.
 - **Somebody reads the code.** Fully unattended factories let a codebase rot. People choose the work, agree the examples, and read the risky parts.
@@ -122,6 +135,7 @@ Report what was run just now, with numbers. "Should work" and "it passed earlier
 | The bug is fixed | Its test failed before and passes after |
 | The tests protect it | The undo check, or red when you took the fix out |
 | An agent finished | The diff, read by you |
+| It works for real | A run on the real device, database or service. Stand-ins hide things |
 | It is live | Something only the new version has, fetched from outside |
 | The alert works | You caused one, and it arrived |
 
