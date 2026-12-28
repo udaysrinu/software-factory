@@ -1,0 +1,12 @@
+{
+  "rules": "Repo: /path/to/repo. A small web shop (TypeScript, Postgres). Read docs/architecture.md first.\nHard limits: work only in this repo. No commits, branch switches, pushes or installs. Do not contact production or any outside service. Other agents share this folder, so touch only the files your task allows.\nOne test: npx vitest run <file>. Types: npx tsc --noEmit.",
+  "check": "./scripts/check.sh",
+  "ship": "./scripts/ship.sh",
+  "lessons": "docs/LEARNINGS.md",
+  "undoCheck": "node .claude/skills/software-factory/undo-check.mjs --base origin/main --test 'npx vitest run' --jobs 4",
+  "areas": [
+    { "key": "checkout", "test": "tests/edge/checkout.test.ts", "scope": "paying: src/checkout, src/webhooks. Think about: charged twice, not charged, a crash at each step, late or repeated webhooks, a quantity above one, refunds" },
+    { "key": "account", "test": "tests/edge/account.test.ts", "scope": "signing in and out: src/auth, src/account. Think about: sign-in expiring halfway, another person signing in on the same computer, two tabs, offline" },
+    { "key": "orders", "test": "tests/edge/orders.test.ts", "scope": "the order list: src/orders. Think about: none, thousands, another language, saved by an older version, deleted while loading" }
+  ]
+}
